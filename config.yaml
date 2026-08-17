@@ -1,0 +1,22 @@
+model:
+  provider: gemini
+  name: gemini-3.5-flash
+
+agent:
+  max_iterations: 10
+  token_budget: 20000
+
+retry:
+  max_attempts: 5
+  base_delay: 2
+  max_delay: 40
+
+memory:
+  backend: faiss
+  embedding_model: gemini-embedding-001
+  persist: true
+  directory: memory_store
+
+logging:
+  level: INFO
+  file: logs/agent.jsonl

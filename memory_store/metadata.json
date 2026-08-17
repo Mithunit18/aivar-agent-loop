@@ -1,0 +1,49 @@
+[
+  {
+    "iteration": 1,
+    "action": "simplify_policy",
+    "quality": 0.8,
+    "issues": [
+      "Validation required"
+    ],
+    "next_instruction": "Validate the simplified policy text.",
+    "is_done": false
+  },
+  {
+    "iteration": 2,
+    "action": "validate_policy",
+    "quality": null,
+    "issues": null,
+    "next_instruction": null,
+    "is_done": null
+  },
+  {
+    "iteration": 3,
+    "action": null,
+    "quality": null,
+    "issues": null,
+    "next_instruction": null,
+    "is_done": null
+  },
+  {
+    "iteration": 1,
+    "action": "simplify_policy",
+    "quality": 0.8,
+    "issues": [
+      "Validation required"
+    ],
+    "next_instruction": "Validate the simplified policy against all constraints and policy requirements.",
+    "is_done": false
+  },
+  {
+    "iteration": 2,
+    "action": "validate_policy",
+    "quality": 0.92,
+    "issues": [
+      "Receipt contradiction in Section 1",
+      "Missing per diem location clarification"
+    ],
+    "next_instruction": "Refine the policy to fix the receipt contradiction and add the per diem location rule.",
+    "is_done": false
+  }
+]

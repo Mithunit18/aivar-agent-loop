@@ -1,0 +1,7 @@
+google-genai
+python-dotenv
+PyYAML
+PyMuPDF
+faiss-cpu
+numpy
+pytest
