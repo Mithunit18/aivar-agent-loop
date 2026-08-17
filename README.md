@@ -25,7 +25,7 @@ Perceive → Reason → Act → Reflect
 
 ## Why Agentic?
 A simple `policy → LLM → simplified policy` flow cannot reliably verify whether important constraints were preserved. 
-The agent instead follows: `simplify → validate → reflect → refine`, ensuring iterative self-correction based on a deterministic and reasoned loop.
+The agent instead follows: `simplify → validate → reflect → refine`, ensuring iterative self-correction based on a structured agent loop.
 
 ## Agentic Pattern
 This project uses **ReAct** and **Reflexion**. See [PATTERNS.md](PATTERNS.md) for details.
@@ -33,6 +33,8 @@ This project uses **ReAct** and **Reflexion**. See [PATTERNS.md](PATTERNS.md) fo
 ## Tools
 1. **simplify_policy**: Rewrites the text while maintaining all semantic rules.
 2. **validate_policy**: Compares the new text to the original to detect missing constraints or changed deadlines.
+3. **refine_policy**: Refines an existing draft based on feedback to fix issues.
+4. **finish**: Terminates the loop when the policy meets all requirements.
 
 ## Memory
 Implements semantic memory using FAISS (or simple list search fallback). Stores validation failures and reflections to prevent repeating the same mistakes in subsequent iterations. See [MEMORY.md](MEMORY.md) for details.
@@ -61,11 +63,11 @@ Edit `config.yaml` to adjust model settings, iteration limits, retry delays, and
 
 ## Limitations
 - PDF parsing uses PyMuPDF, which is lightweight but might struggle with complex tables.
-- Token tracking is estimated rather than perfectly exact depending on the Gemini SDK.
-- The evaluation of semantic preservation relies on the LLM itself acting as the validator.
+- Token tracking uses exact counts from the Gemini SDK when available, but falls back to estimation if missing.
+- The evaluation of semantic preservation relies on the LLM itself acting as the validator (LLM-based validation).
 
 ## Future Improvements
-- Implement programmatic programmatic/deterministic constraint checking (e.g. regex for dates and amounts).
+- Implement programmatic/deterministic constraint checking (e.g. regex for dates and amounts).
 - Add human-in-the-loop approval for high-risk policies.
 - Introduce section-level traceability and citations.
 - Production-grade vector DB integration.
